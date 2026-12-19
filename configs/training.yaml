@@ -1,0 +1,8 @@
+# Reference extract. The CLI uses the complete midsem.yaml.
+training:
+  epochs: 5
+  batch_size: 128
+  learning_rate: 0.001
+  seeds:
+  - 42
+  threads: 4

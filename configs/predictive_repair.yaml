@@ -1,0 +1,45 @@
+# Predictive Safe-Repair Intelligence Engine configuration
+# Thresholds are engineering defaults; adjust per dataset domain and risk tolerance.
+
+predictive_repair:
+  seed: 42
+  suspicious_priority_threshold: 45.0
+  suspicious_anomaly_threshold: 0.80
+  suspicious_quality_threshold: 0.80
+
+  rare_pattern:
+    k_neighbors_intra_class: 8
+    min_class_samples_for_density: 3
+    subcluster_minority_fraction: 0.15
+    rare_protection_threshold: 0.62
+    high_rare_risk_threshold: 0.72
+    cross_class_contradiction_suppress: 0.75
+
+  uncertainty:
+    auto_repair_confidence_min: 0.78
+    auto_repair_risk_max: 0.28
+    max_entropy_for_auto: 0.50
+    missing_signal_uncertainty_penalty: 0.30
+
+  decision_policy:
+    enable_auto_relabel: true
+    relabel_prob_min: 0.85
+    relabel_prob_margin_min: 0.55
+    relabel_label_inconsistency_min: 0.82
+    relabel_neighbor_agreement_min: 0.50
+    quarantine_decode_failure: true
+    quarantine_quality_min: 0.92
+    remove_exact_duplicate_same_label: true
+    abstain_on_conflict: true
+
+  safeguards:
+    max_class_loss_fraction: 0.10
+    min_retained_per_class: 2
+
+  simulator:
+    noise_reduction_weight: 0.45
+    diversity_weight: 0.30
+    balance_weight: 0.25
+    max_estimated_accuracy_gain_scale: 0.04
+    max_estimated_f1_gain_scale: 0.045
+

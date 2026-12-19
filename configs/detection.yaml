@@ -1,0 +1,7 @@
+# Reference extract. The CLI uses the complete midsem.yaml.
+detection:
+  top_k_neighbors: 10
+  anomaly_method: isolation_forest
+  clustering_method: minibatch_kmeans
+  clusters: 20
+  oof_folds: 3

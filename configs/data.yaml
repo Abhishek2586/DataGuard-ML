@@ -1,0 +1,7 @@
+# Reference extract. The CLI uses the complete midsem.yaml.
+dataset:
+  name: cifar10
+  subset_size: 5000
+  validation_size: 1000
+  test_size: 10000
+  stratified: true

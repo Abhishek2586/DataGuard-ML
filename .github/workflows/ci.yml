@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "feature/*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install --no-deps -e .
+
+      - name: Syntax and import check
+        run: |
+          python -m compileall -q app src scripts
+          python -c "import dataguard; import dataguard.repair; import dataguard.multiformat"
+
+      - name: Run source-only unit tests
+        run: |
+          pytest -q tests/test_integrity.py tests/test_endsem_foundations.py tests/test_multiformat_adapters.py tests/test_smart_import.py

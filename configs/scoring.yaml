@@ -1,0 +1,7 @@
+# Reference extract. The CLI uses the complete midsem.yaml.
+scoring:
+  label_weight: 0.45
+  anomaly_weight: 0.25
+  duplicate_weight: 0.15
+  quality_weight: 0.15
+  review_threshold: 55

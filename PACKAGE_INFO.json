@@ -1,0 +1,26 @@
+{
+  "package": "DataGuard ML complete Windows handoff",
+  "source_commit": "1f404b033eedc1e6b4e29464f34a430b713928e0",
+  "file_count": 85793,
+  "uncompressed_file_bytes": 1256981422,
+  "public_datasets": "Extracted CIFAR-10 batches and CIFAR-10N human labels included; no dataset download needed",
+  "excluded": [
+    ".git/",
+    ".venv/",
+    "__pycache__/",
+    ".pytest_cache/",
+    "browser caches/",
+    ".env and secrets",
+    "data/raw/cifar-10-python.tar.gz (duplicate of extracted batches)",
+    "data/interim/",
+    "data/processed/endsem/mixed_preflight_100/",
+    "data/processed/endsem_cifar10n/aggregate_smoke_10/",
+    "data/imported/Cats_Dogs_Light_02e70d2b/ (personal upload)",
+    "artifacts/endsem/custom/Cats_Dogs_Light_02e70d2b/ (personal audit)",
+    "artifacts/endsem/versions/Cats_Dogs_Light_02e70d2b/ (personal versions)",
+    "artifacts/endsem/review_drafts/",
+    "artifacts/endsem/*/smoke and preflight runs/",
+    "artifacts/midsem/ outside the frozen demo_run/ (older duplicate run)",
+    "previous ZIP packages and temporary files"
+  ]
+}

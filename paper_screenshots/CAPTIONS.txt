@@ -1,0 +1,5 @@
+Research paper screenshot pack
+
+01_endsem_benchmark.png — controlled End-Sem benchmark comparison. This is a three-seed benchmark, not a result for an uploaded dataset.
+02_safe_repair_preview.png — interface preview of safe exact-copy removal while preserving the original and avoiding automatic label changes.
+03_review_evidence.png — example uncertain sample shown for human review. The suggestion is evidence, not ground truth.

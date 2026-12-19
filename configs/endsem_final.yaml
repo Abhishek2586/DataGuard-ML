@@ -1,0 +1,15 @@
+protocol: exact_optimizer_updates_v1
+seeds: [42, 123, 777]
+optimizer_updates: 800
+batch_size: 128
+learning_rate: 0.001
+log_every: 100
+threads: 4
+conditions:
+  - clean_reference
+  - observed
+  - random_matched
+  - cleanlab_only
+  - dataguard_automatic
+  - oracle_assisted_reviewed
+review_label: oracle_assisted_evaluator_simulation_not_human_review

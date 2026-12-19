@@ -1,0 +1,39 @@
+run_name: midsem_v1
+artifact_root: artifacts/midsem
+seed: 42
+dataset:
+  name: cifar10
+  subset_size: 5000
+  validation_size: 1000
+  test_size: 10000
+  stratified: true
+  # Validation is reserved from the remaining official training set before corruption.
+  # The full 5,000-image audit subset is used for training, never validation.
+corruption:
+  label_flip_rate: 0.10
+  exact_duplicate_rate: 0.05
+  degraded_image_rate: 0.05
+features:
+  backbone: resnet18
+  pretrained: true
+  batch_size: 32
+detection:
+  top_k_neighbors: 10
+  anomaly_method: isolation_forest
+  clustering_method: minibatch_kmeans
+  clusters: 20
+  oof_folds: 3
+scoring:
+  label_weight: 0.45
+  anomaly_weight: 0.25
+  duplicate_weight: 0.15
+  quality_weight: 0.15
+  review_threshold: 55
+review:
+  max_auto_exclusion_fraction_per_class: 0.10
+training:
+  epochs: 5
+  batch_size: 128
+  learning_rate: 0.001
+  seeds: [42]
+  threads: 4

@@ -1,0 +1,10 @@
+run_name: smoke_only
+artifact_root: artifacts/smoke
+seed: 42
+dataset: {name: cifar10, subset_size: 100, validation_size: 100, test_size: 200, stratified: true}
+corruption: {label_flip_rate: 0.10, exact_duplicate_rate: 0.05, degraded_image_rate: 0.05}
+features: {backbone: resnet18, pretrained: true, batch_size: 16}
+detection: {top_k_neighbors: 5, clusters: 10, oof_folds: 3}
+scoring: {label_weight: 0.45, anomaly_weight: 0.25, duplicate_weight: 0.15, quality_weight: 0.15, review_threshold: 55}
+review: {max_auto_exclusion_fraction_per_class: 0.10}
+training: {epochs: 1, batch_size: 64, learning_rate: 0.001, seeds: [42], threads: 4}
